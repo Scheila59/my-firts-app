@@ -1,26 +1,28 @@
-import { AgeCounter } from "@/components/AgeCounter/AgeCounter";
+import { Child } from "@/components/Child/Child";
 import ParallaxScrollView from "@/components/ParallaxScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
-import { Image, StyleSheet } from "react-native";
+import { Alert, Image, StyleSheet } from "react-native";
 
 export default function HomeScreen() {
+  // parent définit la fonction hello
+  function hello(name: string) {
+    Alert.alert("Hello!" + name);
+  }
   return (
     <ParallaxScrollView
-      headerBackgroundColor={{ light: "#A1CEDC", dark: "#1D3D47" }}
       headerImage={
-        <Image
-          source={require("@/assets/images/react-logo.png")}
-          style={styles.reactLogo}
-        />
+        <Image source={require("@/assets/images/partial-react-logo.png")} />
       }
+      headerBackgroundColor={{ light: "#A1CEDC", dark: "#1D3D47" }}
     >
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">React Native States</ThemedText>
+        <ThemedText type="title">React Native Callbacks</ThemedText>
       </ThemedView>
 
       <ThemedView style={styles.stepContainer}>
-        <AgeCounter />
+        {/* parent passe la fonction en props */}
+        <Child onPress={hello} />
       </ThemedView>
     </ParallaxScrollView>
   );
@@ -35,14 +37,5 @@ const styles = StyleSheet.create({
   stepContainer: {
     gap: 8,
     marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    right: 0,
-    top: 0,
   },
 });
