@@ -1,33 +1,24 @@
-import { Child } from "@/components/Child/Child";
+// app/(tabs)/index.tsx
 import ParallaxScrollView from "@/components/ParallaxScrollView";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
-import { Alert, Image, StyleSheet } from "react-native";
-
+import { StyleSheet, View } from "react-native";
+import { PlatformDetector } from "../../components/PlatformDetector/PlatformDetector";
 export default function HomeScreen() {
-  // parent définit la fonction hello
-  function hello(name: string) {
-    Alert.alert("Hello!" + name);
-  }
   return (
     <ParallaxScrollView
-      headerImage={
-        <Image source={require("@/assets/images/partial-react-logo.png")} />
-      }
+      headerImage={<View style={{ flex: 1, backgroundColor: "transparent" }} />}
       headerBackgroundColor={{ light: "#A1CEDC", dark: "#1D3D47" }}
     >
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">React Native Callbacks</ThemedText>
+        <ThemedText type="title">Détection Platform</ThemedText>
       </ThemedView>
-
       <ThemedView style={styles.stepContainer}>
-        {/* parent passe la fonction en props */}
-        <Child onPress={hello} />
+        <PlatformDetector />
       </ThemedView>
     </ParallaxScrollView>
   );
 }
-
 const styles = StyleSheet.create({
   titleContainer: {
     flexDirection: "row",
